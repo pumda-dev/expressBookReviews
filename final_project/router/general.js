@@ -3,6 +3,7 @@ let books = require("./booksdb.js");
 let isValid = require("./auth_users.js").isValid;
 let users = require("./auth_users.js").users;
 const public_users = express.Router();
+const axios = require('axios');
 
 
 public_users.post("/register", (req,res) => {
@@ -60,5 +61,14 @@ public_users.get('/review/:isbn',function (req, res) {
   return res.send(books[isbn].reviews);
   return res.status(300).json({message: "Yet to be implemented"});
 });
+
+const getAllBooks = async () => {
+    try {
+        const response = await axios.get('http://localhost:5000/');
+        console.log(response.data);
+    } catch (error) {
+        console.error(error.message);
+    }
+};
 
 module.exports.general = public_users;
